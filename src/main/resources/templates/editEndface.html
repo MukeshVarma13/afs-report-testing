@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endface Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .terminal-body {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            scrollbar-width: thin;
+        }
+
+        .input-focus {
+            transition: all 0.3s ease;
+        }
+
+        .input-focus:focus {
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.3);
+            border-color: #8b5cf6;
+        }
+
+        select.input-focus {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%238b5cf6' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+            background-position: right 1.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.2em;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen flex flex-col">
+<!-- Top Bar -->
+<div class="border-b border-white/10 bg-zinc-900/70 backdrop-blur-2xl">
+    <div class="max-w-6xl mx-auto px-8 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <div onclick="window.location.href='/'"
+                 class="flex items-center gap-3 cursor-pointer hover:text-violet-400 transition">
+                <i class="fas fa-arrow-left text-xl"></i>
+                <span class="font-medium text-lg">Back to Selection</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-3 px-6 py-2 bg-white/5 rounded-3xl border border-white/10">
+            <div class="w-3 h-3 bg-violet-400 rounded-full animate-pulse"></div>
+            <span class="text-sm font-medium tracking-widest text-zinc-400">ENDFACE MODE</span>
+        </div>
+        <div class="text-3xl font-bold tracking-tighter text-violet-300">ENDFACE EDITOR</div>
+    </div>
+</div>
+
+<div class="flex-1 flex items-center justify-center p-8">
+    <div class="glass w-full max-w-4xl rounded-3xl p-10 shadow-2xl">
+        <div class="flex justify-between items-center mb-10">
+            <div>
+                <h2 class="text-5xl font-bold tracking-tighter text-white flex items-center gap-4">
+                    <span>ENDFACE</span>
+                    <span class="text-4xl">📂</span>
+                </h2>
+                <p class="text-violet-400 text-xl mt-1">Folder Date Editor • Batch Update</p>
+            </div>
+            <div class="text-right">
+                <div class="text-xs uppercase tracking-widest text-zinc-500">STATUS</div>
+                <div id="status" class="text-violet-400 font-semibold text-2xl">READY</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Left: Inputs -->
+            <div class="space-y-8">
+                <div>
+                    <label class="block text-sm font-medium text-zinc-400 mb-3">FOLDER PATH</label>
+                    <input id="path" type="text"
+                           class="input-focus w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-3xl px-7 py-6 text-lg outline-none"
+                           placeholder="//root//system//data">
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <!-- MONTH DROPDOWN -->
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-400 mb-3">MONTH</label>
+                        <select id="month"
+                                class="input-focus w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-3xl px-7 py-6 text-lg outline-none">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6" selected>June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+
+                    <!-- DATE SELECT -->
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-400 mb-3">DATE</label>
+                        <select id="date"
+                                class="input-focus w-full bg-zinc-900 border border-zinc-700 focus:border-violet-500 rounded-3xl px-7 py-6 text-lg outline-none">
+                            <!-- Populated by JS for cleanliness -->
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Terminal -->
+            <div>
+                <div class="terminal bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden h-[320px]">
+                    <div class="terminal-header bg-zinc-900 px-6 py-4 flex items-center gap-3 border-b border-zinc-700">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-violet-500 rounded-full"></div>
+                        </div>
+                        <span class="text-xs font-mono text-zinc-400 ml-3">CONSOLE</span>
+                    </div>
+                    <div id="console" class="terminal-body p-6 text-violet-400 text-sm h-[calc(100%-52px)] overflow-auto leading-relaxed">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="mt-10 flex justify-center">
+            <button onclick="startEndfaceEdit(this)"
+                    class="group relative px-16 py-7 bg-violet-500 hover:bg-violet-400 text-zinc-950 font-bold text-2xl rounded-3xl transition-all flex items-center gap-4 shadow-xl shadow-violet-500/30">
+                <span>RUN ENDFACE EDIT</span>
+                <i class="fas fa-folder-edit group-active:rotate-12 transition"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Populate date dropdown (1-31)
+    function populateDates() {
+        const dateSelect = document.getElementById("date");
+        dateSelect.innerHTML = "";
+        for (let i = 1; i <= 31; i++) {
+            const option = document.createElement("option");
+            option.value = i;
+            option.textContent = i < 10 ? `0${i}` : i;
+            dateSelect.appendChild(option);
+        }
+        dateSelect.value = "15"; // default
+    }
+
+    async function startEndfaceEdit(btn) {
+        const originalHTML = btn.innerHTML;
+
+        btn.innerHTML = `
+            <span class="flex items-center gap-3">
+                <i class="fas fa-spinner animate-spin"></i>
+                EDITING...
+            </span>
+        `;
+        btn.disabled = true;
+
+        const path = document.getElementById("path").value.trim();
+        const month = document.getElementById("month").value;
+        const date = document.getElementById("date").value;
+        const output = document.getElementById("console");
+        const statusEl = document.getElementById("status");
+
+        output.innerHTML = '<p class="text-zinc-500">&gt; Initializing Endface folder edit...</p>';
+        statusEl.innerHTML = 'PROCESSING...';
+
+        try {
+            const response = await fetch(
+                `/edit-endface-test?path=${encodeURIComponent(path)}&month=${month}&date=${date}`
+            );
+
+            if (!response.ok) throw new Error(`Server error: ${response.status}`);
+
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+
+            while (true) {
+                const { value, done } = await reader.read();
+                if (done) break;
+
+                const chunk = decoder.decode(value, { stream: true });
+                chunk.split("\n").forEach(line => {
+                    if (line.trim() !== "") {
+                        const div = document.createElement("div");
+                        div.textContent = `> ${line}`;
+                        output.appendChild(div);
+                        output.scrollTop = output.scrollHeight;
+                    }
+                });
+            }
+
+            statusEl.innerHTML = 'COMPLETED ✅';
+            const final = document.createElement("div");
+            final.className = "text-violet-400 font-bold mt-2";
+            final.textContent = "> Endface edit finished. Folder updated.";
+            output.appendChild(final);
+            output.scrollTop = output.scrollHeight;
+
+        } catch (err) {
+            statusEl.innerHTML = 'FAILED ❌';
+            const errorLine = document.createElement("div");
+            errorLine.className = "text-red-400";
+            errorLine.textContent = `> ERROR: ${err.message}`;
+            output.appendChild(errorLine);
+            output.scrollTop = output.scrollHeight;
+        } finally {
+            btn.innerHTML = originalHTML;
+            btn.disabled = false;
+        }
+    }
+    window.onload = () => {
+            populateDates();
+    };
+</script>
+</body>
+</html>

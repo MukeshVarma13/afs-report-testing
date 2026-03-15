@@ -37,7 +37,7 @@ public class AFLTesting {
         this.endfaceEditService = endfaceEditService;
     }
 
-    @GetMapping(value = "/afl", produces = "text/plain")
+    @GetMapping(value = "/endface-test", produces = "text/plain")
     public ResponseEntity<StreamingResponseBody> afl(
             @RequestParam String demo,
             @RequestParam int port
@@ -45,7 +45,7 @@ public class AFLTesting {
         return ResponseEntity.ok(endfaceService.checkAFL(demo, port));
     }
 
-    @GetMapping(value = "/geometry", produces = "text/plain")
+    @GetMapping(value = "/geometry-test", produces = "text/plain")
     public ResponseEntity<StreamingResponseBody> geometry(
             @RequestParam String demo,
             @RequestParam int port
@@ -53,7 +53,7 @@ public class AFLTesting {
         return ResponseEntity.ok(geometryService.checkGeometry(demo, port));
     }
 
-    @GetMapping(value = "/edit", produces = "text/plain")
+    @GetMapping(value = "/edit-endface-test", produces = "text/plain")
     public ResponseEntity<StreamingResponseBody> edit(
             @RequestParam String path,
             @RequestParam int month,

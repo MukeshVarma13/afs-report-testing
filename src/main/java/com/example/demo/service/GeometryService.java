@@ -34,8 +34,9 @@ public class GeometryService {
                 Files.createFile(writeFile);
             }
 
+            File[] subFolders = null;
             if (rootDir.exists() && rootDir.isDirectory()) {
-                File[] subFolders = rootDir.listFiles(File::isDirectory);
+                subFolders = rootDir.listFiles(File::isDirectory);
 
                 if (subFolders != null) {
                     for (File folder : subFolders) {
@@ -46,6 +47,7 @@ public class GeometryService {
                     }
                 }
             }
+            writer.println(subFolders.length + " Folders checked");
             writer.println("Report Generated at - " + writeFile);
             writer.flush();
         };

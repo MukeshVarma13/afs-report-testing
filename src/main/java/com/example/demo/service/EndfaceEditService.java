@@ -64,6 +64,7 @@ public class EndfaceEditService {
                         time = processFolderAFL(folder, month, date, time);
                     }
                 }
+                writer.println(subFolders.length + " edited");
             }
             writer.flush();
         };
@@ -93,7 +94,7 @@ public class EndfaceEditService {
 
                     replaceTime(pdf, month, date, time);
 
-                    int minuteJump = random.nextInt(3) + 2;
+                    int minuteJump = random.nextInt(3) + 1;
                     int secondJump = random.nextInt(60);
 
                     time = time.plusMinutes(minuteJump).plusSeconds(secondJump);

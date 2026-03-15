@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Endface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-zinc-950 text-white min-h-screen flex flex-col">
+<!-- Top Bar -->
+<div class="border-b border-white/10 bg-zinc-900/70 backdrop-blur-2xl">
+    <div
+            class="max-w-6xl mx-auto px-8 py-5 flex items-center justify-between"
+    >
+        <div class="flex items-center gap-4">
+            <div
+                    onclick="window.location.href = '/'"
+                    class="flex items-center gap-3 cursor-pointer hover:text-emerald-400 transition"
+            >
+                <i class="fas fa-arrow-left text-xl"></i>
+                <span class="font-medium text-lg">Back to Selection</span>
+            </div>
+        </div>
+        <div
+                class="flex items-center gap-3 px-6 py-2 bg-white/5 rounded-3xl border border-white/10"
+        >
+            <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+            <span class="text-sm font-medium tracking-widest text-zinc-400"
+            >ENDFACE</span
+            >
+        </div>
+        <div class="text-3xl font-bold tracking-tighter">ENDFACE CHECKER</div>
+    </div>
+</div>
+
+<div class="flex-1 flex items-center justify-center p-8">
+    <div class="glass w-full max-w-4xl rounded-3xl p-10 shadow-2xl">
+        <div class="flex justify-between items-center mb-10">
+            <div>
+                <h2 class="text-5xl font-bold tracking-tighter text-white">
+                    ENDFACE
+                </h2>
+                <p class="text-emerald-400 text-xl mt-1">
+                    Advanced Fiber Solutions • Endface Check
+                </p>
+            </div>
+            <div class="text-right">
+                <div class="text-xs uppercase tracking-widest text-zinc-500">
+                    STATUS
+                </div>
+                <div id="status" class="text-emerald-400 font-semibold text-2xl">
+                    READY
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Left: Inputs -->
+            <div class="space-y-8">
+                <div class="input-group">
+                    <label class="block text-sm font-medium text-zinc-400 mb-3"
+                    >FILE PATH</label
+                    >
+                    <input
+                            id="input2"
+                            type="text"
+                            class="input-focus w-full bg-zinc-900 border border-zinc-700 focus:border-emerald-500 rounded-3xl px-7 py-6 text-lg outline-none"
+                            placeholder="e.g. //root//system//data"
+                    />
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-sm font-medium text-zinc-400 mb-3"
+                    >PORT CONFIGURATION</label
+                    >
+                    <select
+                            id="select2"
+                            class="input-focus w-full bg-zinc-900 border border-zinc-700 focus:border-emerald-500 rounded-3xl px-7 py-6 text-lg outline-none"
+                    >
+                        <option value="4">4 PORT</option>
+                        <option value="8" selected>8 PORT</option>
+                        <option value="12">12 PORT</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Right: Terminal -->
+            <div>
+                <div
+                        class="terminal bg-zinc-950 border border-zinc-800 rounded-3xl overflow-hidden h-[320px]"
+                >
+                    <div
+                            class="terminal-header bg-zinc-900 px-6 py-4 flex items-center gap-3 border-b border-zinc-700"
+                    >
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-emerald-500 rounded-full"></div>
+                        </div>
+                        <span class="text-xs font-mono text-zinc-400 ml-3"
+                        >CONSOLE</span
+                        >
+                    </div>
+                    <div
+                            id="console2"
+                            class="terminal-body p-6 text-emerald-400 text-sm h-[calc(100%-52px)] overflow-auto leading-relaxed"
+                    >
+                        > System ready.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="mt-10 flex justify-center">
+            <button
+                    onclick="startAFL(this)"
+                    class="group relative px-16 py-7 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-2xl rounded-3xl transition-all flex items-center gap-4 shadow-xl shadow-emerald-500/30"
+            >
+                <i class="fas fa-play"></i>
+                <span>CHECK AFL</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function startAFL(btn) {
+      const originalHTML = btn.innerHTML;
+
+      // 1. Button loading state
+      btn.innerHTML = `
+              <span class="flex items-center gap-3">
+                  <i class="fas fa-spinner animate-spin"></i>
+                  SCANNING...
+              </span>
+          `;
+      btn.disabled = true;
+
+      // 2. Get inputs
+      const demo = document.getElementById("input2").value.trim();
+      const port = document.getElementById("select2").value;
+      const output = document.getElementById("console2");
+      const statusEl = document.getElementById("status");
+
+      // 3. Reset console with nice starting message
+      output.innerHTML =
+        '<p class="text-zinc-500">&gt; Initializing AFL check...</p>';
+      statusEl.innerHTML = "CHECKING...";
+
+      try {
+        // 4. Real streaming fetch (exactly your code + improvements)
+        const response = await fetch(
+          `/endface-test?demo=${encodeURIComponent(demo)}&port=${port}`,
+        );
+
+        if (!response.ok) {
+          throw new Error(`Server returned ${response.status}`);
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+
+          const chunk = decoder.decode(value, { stream: true });
+          chunk.split("\n").forEach((line) => {
+            if (line.trim() !== "") {
+              const div = document.createElement("div");
+              div.textContent = `> ${line}`;
+              output.appendChild(div);
+              output.scrollTop = output.scrollHeight;
+            }
+          });
+        }
+
+        // 5. Success
+        statusEl.innerHTML = "COMPLETE ✅";
+        const finalLine = document.createElement("div");
+        finalLine.className = "text-emerald-400 font-bold mt-2";
+        finalLine.textContent = "> Check complete. Ready for next run.";
+        output.appendChild(finalLine);
+        output.scrollTop = output.scrollHeight;
+      } catch (err) {
+        // 6. Error handling
+        statusEl.innerHTML = "FAILED ❌";
+        const errorLine = document.createElement("div");
+        errorLine.className = "text-red-400";
+        errorLine.textContent = `> ERROR: ${err.message}`;
+        output.appendChild(errorLine);
+        output.scrollTop = output.scrollHeight;
+      } finally {
+        // 7. Restore button
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+      }
+    }
+</script>
+</body>
+</html>

@@ -1,87 +1,207 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Testing</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Report Checks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
     <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-<div class="main-wrapper">
-    <div class="panel left-panel active" id="leftPanel">
-        <div class="content">
-            <h2>Geometry</h2>
-            <div class="input-group">
-                <label>File Path</label>
-                <input
-                        type="text"
-                        placeholder="e.g. //root//system//data"
-                        id="input1"
-                />
-            </div>
-            <div class="input-group">
-                <label>PORT</label>
-                <select id="select1">
-                    <option value="4">4 PORT</option>
-                    <option value="8">8 PORT</option>
-                    <option value="12">12 PORT</option>
-                </select>
-            </div>
-            <div class="terminal">
-                <div class="terminal-header">CONSOLE</div>
-                <div class="terminal-body" id="console1">
-                    <p>> System ready.</p>
-                </div>
-            </div>
-            <button onclick="startGeometry()">CHECK GEOMETRY</button>
+<body
+        class="bg-zinc-950 text-white max-h-screen flex items-center justify-center overflow-hidden"
+>
+<div class="max-w-7xl mx-auto px-6 py-16">
+    <!-- Header -->
+    <div class="text-center mb-16">
+        <div
+                class="inline-flex items-center gap-3 px-6 py-2 bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 mb-6"
+        >
+            <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+            <span class="text-sm font-medium tracking-widest text-zinc-400"
+            >OPTION 01 OF 04</span
+            >
         </div>
-        <div class="side-tab" onclick="switchPanel('left')">Check Geometry</div>
+
+        <h1 class="text-6xl font-bold tracking-tighter mb-3">
+            Choose Your Path
+        </h1>
+        <p class="text-2xl text-zinc-400 max-w-md mx-auto">
+            Pick one and Continue
+        </p>
     </div>
 
-    <div class="panel right-panel" id="rightPanel">
-        <div class="content">
-            <h2>AFL</h2>
-            <div class="input-group">
-                <label>File Path</label>
-                <input
-                        type="text"
-                        placeholder="e.g. //root//system//data"
-                        id="input2"
-                />
+    <!-- Four Cards Grid -->
+    <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+            id="cards"
+    >
+        <!-- Card 1 -->
+        <div
+                onclick="selectCard(this)"
+                data-title="Geometry"
+                class="card group bg-zinc-900 border-2 border-transparent rounded-3xl p-8 flex flex-col items-center text-center cursor-pointer relative overflow-hidden"
+        >
+            <div
+                    class="icon-wrapper w-20 h-20 text-indigo-400 rounded-2xl flex items-center justify-center text-6xl mb-8 group-hover:rotate-12 transition"
+            >
+                <img src="geometry.png" alt=""/>
             </div>
-            <div class="input-group">
-                <label>PORT</label>
-                <select id="select2">
-                    <option value="4">4 PORT</option>
-                    <option value="8">8 PORT</option>
-                    <option value="12">12 PORT</option>
-                </select>
+            <h3 class="text-3xl font-semibold mb-3 text-white">Geometry</h3>
+            <p class="text-zinc-400 text-lg leading-relaxed mb-10">
+                Check Geometry Test Reports
+            </p>
+            <div
+                    class="mt-auto w-full h-px bg-gradient-to-r from-transparent via-zinc-700 to-transparent mb-6"
+            ></div>
+            <!-- <div
+              class="flex items-center gap-2 text-sm font-medium text-zinc-500"
+            >
+              <i class="fas fa-bolt"></i>
+              <span>Fast • Smart • Adaptive</span>
+            </div> -->
+
+            <!-- Selected indicator -->
+            <div
+                    class="selection-dot absolute top-6 right-6 w-8 h-8 bg-emerald-500 text-white rounded-2xl flex items-center justify-center opacity-0 scale-0 shadow-xl"
+            >
+                <i class="fas fa-check text-lg"></i>
             </div>
-            <div class="terminal">
-                <div class="terminal-header">CONSOLE</div>
-                <div class="terminal-body" id="console2">
-                    <p>> Ready to check.</p>
-                </div>
-            </div>
-            <button onclick="startAFL()">CHECK AFL</button>
         </div>
-        <div class="side-tab" onclick="switchPanel('right')">Check AFL</div>
+
+        <!-- Card 2 -->
+        <div
+                onclick="selectCard(this)"
+                data-title="Endface"
+                class="card group bg-zinc-900 border-2 border-transparent rounded-3xl p-8 flex flex-col items-center text-center cursor-pointer relative overflow-hidden"
+        >
+            <div
+                    class="icon-wrapper w-20 h-20 text-sky-400 rounded-2xl flex items-center justify-center text-6xl mb-8 group-hover:rotate-12 transition"
+            >
+                <img src="endface.png" alt=""/>
+            </div>
+            <h3 class="text-3xl font-semibold mb-3 text-white">Endface</h3>
+            <p class="text-zinc-400 text-lg leading-relaxed mb-10">
+                Unlimited secure storage that flies with you
+            </p>
+            <div
+                    class="mt-auto w-full h-px bg-gradient-to-r from-transparent via-zinc-700 to-transparent mb-6"
+            ></div>
+            <!-- <div
+              class="flex items-center gap-2 text-sm font-medium text-zinc-500"
+            >
+              <i class="fas fa-shield-alt"></i>
+              <span>Encrypted • Instant • Global</span>
+            </div> -->
+
+            <!-- Selected indicator -->
+            <div
+                    class="selection-dot absolute top-6 right-6 w-8 h-8 bg-emerald-500 text-white rounded-2xl flex items-center justify-center opacity-0 scale-0 shadow-xl"
+            >
+                <i class="fas fa-check text-lg"></i>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div
+                onclick="selectCard(this)"
+                data-title="Edit Endface"
+                class="card group bg-zinc-900 border-2 border-transparent rounded-3xl p-8 flex flex-col items-center text-center cursor-pointer relative overflow-hidden"
+        >
+            <div
+                    class="icon-wrapper w-20 h-20 text-amber-400 rounded-2xl flex items-center justify-center text-6xl mb-8 group-hover:rotate-12 transition"
+            >
+                <img src="edit-endface.png" alt=""/>
+            </div>
+            <h3 class="text-3xl font-semibold mb-3 text-white">Edit Endface</h3>
+            <p class="text-zinc-400 text-lg leading-relaxed mb-10">
+                Turn numbers into superpowers
+            </p>
+            <div
+                    class="mt-auto w-full h-px bg-gradient-to-r from-transparent via-zinc-700 to-transparent mb-6"
+            ></div>
+            <!-- <div
+              class="flex items-center gap-2 text-sm font-medium text-zinc-500"
+            >
+              <i class="fas fa-chart-line"></i>
+              <span>Real-time • Beautiful • Actionable</span>
+            </div> -->
+
+            <!-- Selected indicator -->
+            <div
+                    class="selection-dot absolute top-6 right-6 w-8 h-8 bg-emerald-500 text-white rounded-2xl flex items-center justify-center opacity-0 scale-0 shadow-xl"
+            >
+                <i class="fas fa-check text-lg"></i>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div
+                onclick="selectCard(this)"
+                data-title="Exfo Endface"
+                class="card group bg-zinc-900 border-2 border-transparent rounded-3xl p-8 flex flex-col items-center text-center cursor-pointer relative overflow-hidden"
+        >
+            <div
+                    class="icon-wrapper w-20 h-20 text-rose-400 rounded-2xl flex items-center justify-center text-6xl mb-8 group-hover:rotate-12 transition"
+            >
+                <img src="exfo.png" alt=""/>
+            </div>
+            <h3 class="text-3xl font-semibold mb-3 text-white">Exfo Endface</h3>
+            <p class="text-zinc-400 text-lg leading-relaxed mb-10">
+                Design without limits. Create magic.
+            </p>
+            <div
+                    class="mt-auto w-full h-px bg-gradient-to-r from-transparent via-zinc-700 to-transparent mb-6"
+            ></div>
+            <!-- <div
+              class="flex items-center gap-2 text-sm font-medium text-zinc-500"
+            >
+              <i class="fas fa-magic"></i>
+              <span>Infinite • Intuitive • Yours</span>
+            </div> -->
+
+            <!-- Selected indicator -->
+            <div
+                    class="selection-dot absolute top-6 right-6 w-8 h-8 bg-emerald-500 text-white rounded-2xl flex items-center justify-center opacity-0 scale-0 shadow-xl"
+            >
+                <i class="fas fa-check text-lg"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Bar -->
+    <div
+            class="mt-20 flex flex-col sm:flex-row items-center justify-between bg-zinc-900/70 backdrop-blur-2xl border border-white/10 rounded-3xl px-8 py-6"
+    >
+        <div class="flex items-center gap-4">
+            <div
+                    id="selected-icon"
+                    class="w-10 h-10 bg-zinc-800 rounded-2xl flex items-center justify-center text-3xl transition-all"
+            >
+                ❓
+            </div>
+            <div>
+                <p class="text-sm text-zinc-500">SELECTED</p>
+                <p id="selected-name" class="text-2xl font-semibold text-white">
+                    None yet...
+                </p>
+            </div>
+        </div>
+
+        <button
+                onclick="proceed()"
+                id="proceed-btn"
+                class="mt-6 sm:mt-0 px-10 py-5 bg-white text-zinc-950 font-semibold text-lg rounded-3xl hover:bg-emerald-400 hover:text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-3"
+        >
+            <span>Continue</span>
+            <i class="fas fa-arrow-right"></i>
+        </button>
     </div>
 </div>
 
-<script>
-    function switchPanel(side) {
-      const left = document.getElementById("leftPanel");
-      const right = document.getElementById("rightPanel");
-      if (side === "left") {
-        left.classList.add("active");
-        right.classList.remove("active");
-      } else {
-        right.classList.add("active");
-        left.classList.remove("active");
-      }
-    }
-</script>
 <script src="/script.js"></script>
 </body>
 </html>
