@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.util.Arrays;
 
 @Service
 public class EndfaceService {
@@ -22,7 +23,7 @@ public class EndfaceService {
             File rootDir = new File(demo);
             Path writeFile = Paths.get(demo + "//Report.txt");
 
-            if (!rootDir.exists() && !rootDir.isDirectory()) {
+            if (!rootDir.exists() || !rootDir.isDirectory()) {
                 writer.println("Wrong Path given or Files doesn't exist");
                 writer.flush();
                 return;
@@ -62,6 +63,11 @@ public class EndfaceService {
             }
 
             File[] pdfFiles = folder.listFiles((dir, name) -> name.toLowerCase().endsWith(".pdf"));
+            Arrays.sort(pdfFiles, (f1, f2) -> {
+                int n1 = extractNumber(f1.getName());
+                int n2 = extractNumber(f2.getName());
+                return Integer.compare(n1, n2);
+            });
 
             if (pdfFiles.length < port){
                 String content = "Reject \t\t" + folder.getName() + "\n";
@@ -80,7 +86,7 @@ public class EndfaceService {
             if (pdfFiles != null && pdfFiles.length == port) {
                 int temp = 1;
                 for (File pdf : pdfFiles) {
-                    String b =  readPdfContentAFL(pdf, temp, folder.getName(), writeFile); // TODO
+                    String b =  readPdfContentAFL(pdf, temp, folder.getName(), writeFile);
                     temp++;
                     if (b.equals("FAIL")){
                         String content = "Fail \t\t" + folder.getName() + "\n";
@@ -100,6 +106,14 @@ public class EndfaceService {
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+    }
+
+    private int extractNumber(String name) {
+        try {
+            return Integer.parseInt(name.replaceAll("[^0-9]", ""));
+        } catch (Exception e) {
+            return 0;
         }
     }
 

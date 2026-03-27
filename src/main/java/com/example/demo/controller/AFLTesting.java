@@ -1,9 +1,6 @@
 package com.example.demo.controller;
 
-import com.example.demo.service.EndfaceEditService;
-import com.example.demo.service.EndfaceService;
-import com.example.demo.service.GeometryService;
-import com.example.demo.service.ReportService;
+import com.example.demo.service.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -25,16 +22,20 @@ public class AFLTesting {
     private final EndfaceService endfaceService;
     private final GeometryService geometryService;
     private final EndfaceEditService endfaceEditService;
+    private final EditGeometry editGeometry;
+    private final ViaviEndface viaviEndface;
 
     public AFLTesting(ReportService reportService,
                       EndfaceService endfaceService,
                       GeometryService geometryService,
-                      EndfaceEditService endfaceEditService
+                      EndfaceEditService endfaceEditService, EditGeometry editGeometry, ViaviEndface viaviEndface
     ) {
         this.reportService = reportService;
         this.endfaceService = endfaceService;
         this.geometryService = geometryService;
         this.endfaceEditService = endfaceEditService;
+        this.editGeometry = editGeometry;
+        this.viaviEndface = viaviEndface;
     }
 
     @GetMapping(value = "/endface-test", produces = "text/plain")
@@ -58,11 +59,28 @@ public class AFLTesting {
             @RequestParam String path,
             @RequestParam int month,
             @RequestParam int date
-    ) throws IOException {
+    ) {
        return ResponseEntity.ok(endfaceEditService.editFolder(path, month, date));
     }
 
-    @GetMapping("/coordination")
+    @GetMapping(value = "/edit-geometry", produces = "text/plain")
+    public ResponseEntity<StreamingResponseBody> editGeo(
+            @RequestParam String path,
+            @RequestParam String targetText,
+            @RequestParam String text
+    ) {
+        return ResponseEntity.ok(editGeometry.editFolder(path, targetText, text, 88,96,105));
+    }
+
+    @GetMapping(value = "/viavi-endface", produces = "text/plain")
+    public ResponseEntity<StreamingResponseBody> viaviEndface(
+            @RequestParam String demo,
+            @RequestParam int port
+    ) {
+        return ResponseEntity.ok(viaviEndface.checkAFL(demo, port));
+    }
+
+//    @GetMapping("/coordination")
     public void coordinate(
             @RequestParam String path
     ) throws IOException {

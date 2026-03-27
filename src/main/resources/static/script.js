@@ -66,7 +66,7 @@ function proceed() {
   // Beautiful confirmation animation
   const overlay = document.createElement("div");
   overlay.style.cssText = `
-                position: fixed; inset: 0; background: rgba(0,0,0,0.9); 
+                position: fixed; inset: 0; background: rgba(0,0,0,0.9);
                 display: flex; align-items: center; justify-content: center;
                 z-index: 9999; opacity: 0; transition: opacity 0.4s;
             `;

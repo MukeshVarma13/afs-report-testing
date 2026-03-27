@@ -22,4 +22,9 @@ public class PageController {
     public String editEndface(){
         return "editEndface";
     }
+
+    @GetMapping("/viavi endface")
+    public String viaviEnface() {
+        return "viaviEndface";
+    }
 }
